@@ -109,9 +109,8 @@ def create_app() -> FastAPI:
         return {"status": "healthy", "service": settings.app_name}
 
     # ---------- Routers ----------
-    # Will be added in Phase 8 when API routes are implemented
-    # from app.api.router import api_router
-    # app.include_router(api_router, prefix="/api")
+    from app.api.router import api_router
+    app.include_router(api_router)
 
     logger.info("fastapi_app_created", debug=settings.app_debug)
     return app
