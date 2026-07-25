@@ -1,24 +1,45 @@
 # =============================================================================
-# Frontend Dockerfile — Development mode (Vite dev server)
+# Frontend Dockerfile — Multi-stage production build
 # =============================================================================
-# For production, replace with multi-stage Nginx build
+# Stage 1: Build React app with Node.js and Vite
+# Stage 2: Serve static files with Nginx
 # =============================================================================
 
-FROM node:20-alpine
+# ---------- Stage 1: Build ----------
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
 # Copy package files first for layer caching
 COPY package.json package-lock.json* ./
 
-# Install dependencies
+# Install all dependencies (including devDependencies for Vite/TS)
 RUN npm install
 
 # Copy source code
 COPY . .
 
-# Expose Vite dev server port
-EXPOSE 3000
+# Build the production bundle
+RUN npm run build
 
-# Start Vite dev server
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "3000"]
+# ---------- Stage 2: Serve ----------
+FROM nginx:alpine AS serve
+
+# Remove default Nginx site
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy built assets from the build stage
+COPY --from=build /app/dist /usr/share/nginx/html
+
+# Copy custom Nginx configuration
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Expose HTTP port
+EXPOSE 80
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+    CMD wget -q -O - http://localhost/ || exit 1
+
+# Start Nginx
+CMD ["nginx", "-g", "daemon off;"]
