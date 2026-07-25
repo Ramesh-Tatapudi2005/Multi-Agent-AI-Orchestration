@@ -1,0 +1,72 @@
+# ========================================
+# Python
+# ========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ========================================
+# Node / React
+# ========================================
+node_modules/
+frontend/dist/
+frontend/build/
+*.tsbuildinfo
+.npm
+.eslintcache
+
+# ========================================
+# Environment
+# ========================================
+.env
+.env.local
+.env.*.local
+
+# ========================================
+# IDE
+# ========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ========================================
+# Docker
+# ========================================
+docker-compose.override.yml
+*.log
+
+# ========================================
+# Testing
+# ========================================
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+
+# ========================================
+# Alembic
+# ========================================
+# Keep versions/ but ignore temp files
+*.pyc
+
+# ========================================
+# Misc
+# ========================================
+*.bak
+*.tmp
+.agents/
