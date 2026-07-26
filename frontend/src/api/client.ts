@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { TaskCreateRequest, TaskCreateResponse, TaskStatusResponse } from '../types';
+import type { TaskCreateRequest, TaskCreateResponse, TaskStatusResponse, TaskListResponse } from '../types';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
 
@@ -16,5 +16,10 @@ export const createTask = async (data: TaskCreateRequest): Promise<TaskCreateRes
 
 export const getTaskStatus = async (taskId: string): Promise<TaskStatusResponse> => {
   const response = await apiClient.get<TaskStatusResponse>(`/tasks/${taskId}`);
+  return response.data;
+};
+
+export const listTasks = async (limit: number = 50): Promise<TaskListResponse> => {
+  const response = await apiClient.get<TaskListResponse>(`/tasks`, { params: { limit } });
   return response.data;
 };

@@ -19,6 +19,7 @@ interface TaskState {
   setErrorMessage: (error: string) => void;
   setConnectionStatus: (status: ConnectionStatus) => void;
   setIsSubmitting: (submitting: boolean) => void;
+  loadTask: (task: any) => void;
   reset: () => void;
 }
 
@@ -47,5 +48,23 @@ export const useTaskStore = create<TaskState>((set) => ({
   setErrorMessage: (error) => set({ errorMessage: error }),
   setConnectionStatus: (status) => set({ connectionStatus: status }),
   setIsSubmitting: (submitting) => set({ isSubmitting: submitting }),
+  loadTask: (task) => set({
+    taskId: task.id,
+    prompt: task.prompt,
+    status: task.status,
+    finalResult: task.final_result,
+    errorMessage: task.error_message,
+    events: task.events.map((e: any) => ({
+      id: e.id,
+      agentName: e.agent_name,
+      eventType: e.event_type,
+      message: e.message || '',
+      timestamp: e.created_at,
+      payload: e.payload,
+      isLive: false,
+    })),
+    connectionStatus: 'disconnected',
+    isSubmitting: false,
+  }),
   reset: () => set(initialState),
 }));

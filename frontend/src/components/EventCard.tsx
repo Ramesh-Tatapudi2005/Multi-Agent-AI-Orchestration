@@ -67,7 +67,7 @@ export const EventCard = ({ event }: { event: TimelineEvent }) => {
           {/* Tool payload details */}
           {event.payload && Object.keys(event.payload).length > 0 && event.eventType !== 'workflow_started' && (
             <div className="mt-3 pt-3 border-t border-surface-700/30">
-              <pre className="text-xs text-surface-400 font-mono overflow-x-auto max-h-32 overflow-y-auto">
+              <pre className="text-xs text-surface-400 font-mono overflow-x-auto max-h-32 overflow-y-auto whitespace-pre-wrap break-all">
                 {JSON.stringify(event.payload, null, 2)}
               </pre>
             </div>

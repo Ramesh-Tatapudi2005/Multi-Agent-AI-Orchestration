@@ -41,7 +41,7 @@ class WebSearchInput(BaseModel):
     """Validated input for the Web Search tool."""
 
     query: str = Field(
-        ...,
+        default="",
         min_length=1,
         max_length=500,
         description="Search query string",
@@ -53,6 +53,11 @@ class WebSearchInput(BaseModel):
         le=20,
         description="Maximum number of search results to return",
     )
+
+    def __init__(self, **data: Any):
+        if 'search_query' in data and 'query' not in data:
+            data['query'] = data.pop('search_query')
+        super().__init__(**data)
 
 
 class WebSearchTool(BaseTool):

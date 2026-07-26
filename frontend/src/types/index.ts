@@ -30,6 +30,11 @@ export interface TaskStatusResponse {
   events: AgentEvent[];
 }
 
+export interface TaskListResponse {
+  tasks: TaskStatusResponse[];
+  total: number;
+}
+
 export interface WebSocketMessage {
   type: 'catch_up' | 'live';
   event: {
